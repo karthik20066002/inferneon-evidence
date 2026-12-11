@@ -17,3 +17,6 @@ The Lambda Engine reads a model's published configuration, weights, tokenizer an
 - engines generated from config.json against the hand-written board engines (Gemma 3 1B, LFM3-1.7B): 49,829,376 values compared, 0 different
 - tokenizers from each model's tokenizer.json against the Hugging Face tokenizers library: 3 families, 0 differences
 - 21 published chat templates against transformers' own renderer: 584 renders, every character identical, errors included; plus a 49-template feature corpus
+
+Correction (11 December): the 48 architecture families above was a miscount. The table published with this record
+holds 47 text-model families and 3 vision-language paths. For the counts as of 11 December see S28.

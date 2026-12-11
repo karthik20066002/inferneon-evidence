@@ -1,0 +1,9 @@
+S27 — Board record: audio front end on the Uno Q's DSP (29 Nov)
+
+Evidence type: project-origin run record.
+Transformation: implementation withheld.
+Published records:
+  data/2026-12-11/unoq-dsp-audio-front-end.csv  sha256 29c2e56a0063c9382c725b9ec72145ee27a3f0e2ca342919bbe2e1cc33d5368d
+
+This project's code on the Hexagon DSP computes Whisper's audio features with 0 mismatches against a CPU reference, at a real-time factor of 0.099 (about 10x faster than real time)
+10 s of synthetic audio, under Linux. This DSP has no vector units; it is not a neural processing unit.

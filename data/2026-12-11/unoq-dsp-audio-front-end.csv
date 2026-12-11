@@ -1,0 +1,6 @@
+frames_per_pass,audio_seconds,dsp_microseconds,real_time_factor,mismatches_vs_cpu_reference
+1,10.0,4056034,0.406,0
+4,10.0,1662573,0.166,0
+8,10.0,1274128,0.127,0
+16,10.0,1092114,0.109,0
+32,10.0,991703,0.099,0

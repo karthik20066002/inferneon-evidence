@@ -20,3 +20,9 @@ Application instructions:
 https://mercatus.tfaforms.net/5099527
 The current form limits AI use to proofreading and says attachments cannot be PDFs.
 This AI-assisted evidence bundle is a reference for the applicant, not a submission-ready application. Do not assume supplemental materials are exempt from that rule.
+
+Speech to text records (11 December):
+- LibriSpeech corpus, test-clean (V. Panayotov, G. Chen, D. Povey, S. Khudanpur), CC BY 4.0: https://www.openslr.org/12
+- OpenAI Whisper, tiny model, MIT licence: https://github.com/openai/whisper
+- whisper.cpp (commit 45acbbae), MIT licence: https://github.com/ggml-org/whisper.cpp
+- ONNX Runtime 1.32, MIT licence: https://github.com/microsoft/onnxruntime

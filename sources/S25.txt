@@ -1,0 +1,13 @@
+S25 — Board records: survey image and boot checks (27 Nov)
+
+Evidence type: project-origin machine record and console record; addresses and ids left out.
+Transformation: implementation withheld.
+Published records:
+  data/2026-11-27/thinkcentre-survey-extract.json  sha256 b06e92686542ef24debd482c46a09be296e0a88b0334e08ee9778f3d9f783a9a
+  data/2026-11-27/thinkcentre-boot-preflight.json  sha256 bef3f26019f173b4e596793893eeb096afd5c5e402dfbb656585f42a19ae7e4d
+
+A generic USB image with no model booted the ThinkCentre and recorded its processor (i3-7100T, 4 logical CPUs), memory (16,285 MB) and a verdict that it can run the Lambda Engine
+One machine, already known to run the engine; refusal verdicts not exercised on hardware.
+
+At boot the firmware checked processor and memory, loaded a 1770 MiB model with every tensor SHA-256-checked in 28 s, and applied the setting saved by an earlier, shorter sweep (width 8)
+Only the passing path ran. The width 6 of C29 has no record of being applied after a reboot.

@@ -1,0 +1,10 @@
+date,firmware_step,prefill_width,prompt_tokens,prompt_tokens_reused,seconds,what_was_timed,answer,record_kind,note
+2026-11-26,image before batched prefill,,2045,13,256.5,first streamed text,ORCHID,benchmark record,same request bytes as the next row
+2026-11-26,batched prefill,4,2045,13,211.7,first streamed text,ORCHID,benchmark record,single run
+2026-11-26,batched prefill,4,2045,,224.6,"whole request, includes about 0.5 s of decode",,engineering log (board profile table),cold prompt with a distinct prefix; a separate run from the previous row
+2026-11-26,adds attention split by head,,2050,0,173.4,whole request,ORCHID,board console record,cold: a random reference number put in front of the same prompt file
+2026-11-27,adds the faster batch kernel,4,2050,0,102.7,whole request,ORCHID,board console record,cold: a random reference number put in front of the same prompt file; width in force read from the board
+2026-11-27,adds the faster batch kernel,8,2050,0,108.0,whole request,ORCHID,board console record,cold: a random reference number put in front of the same prompt file; run 1 of 2
+2026-11-27,adds the faster batch kernel,8,2050,0,107.9,whole request,ORCHID,board console record,cold: a random reference number put in front of the same prompt file; run 2 of 2
+2026-11-27,width chosen by the depth-aware sweep,6,2050,0,98.3,whole request,ORCHID,board console record,cold: a random reference number put in front of the same prompt file; run 1 of 2
+2026-11-27,width chosen by the depth-aware sweep,6,2050,0,98.1,whole request,ORCHID,board console record,cold: a random reference number put in front of the same prompt file; run 2 of 2

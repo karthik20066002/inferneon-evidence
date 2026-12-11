@@ -1,0 +1,7 @@
+engine,utterances,median_model_s,paired_ratio_to_lambda_median,lambda_faster_on,token_sequences_same_as_f64_reference,word_error_rate_percent
+"Lambda Engine, run a",101,2.103,,,101,8.00
+"Lambda Engine, run b",101,2.093,,,101,8.00
+whisper.cpp f32,101,5.171,2.45,101,101,8.00
+whisper.cpp f16,101,5.564,2.65,101,100,8.00
+whisper.cpp q8_0,101,2.607,1.24,101,83,7.96
+whisper.cpp q5_1,101,4.282,2.04,101,59,8.43

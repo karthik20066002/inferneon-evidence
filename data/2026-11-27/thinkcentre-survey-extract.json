@@ -1,0 +1,27 @@
+{
+ "date": "2026-11-27",
+ "machine": "the ThinkCentre (Lenovo ThinkCentre M710q)",
+ "source": "machine record written to the USB stick by the generic survey image (no model, no engine, baseline x86-64 code), booted on the ThinkCentre",
+ "cpu": {
+  "brand": "Intel Core i3-7100T",
+  "logical_cpus": 4,
+  "features_reported": [
+   "avx",
+   "avx2",
+   "fma",
+   "f16c",
+   "bmi2",
+   "invariant_tsc"
+  ]
+ },
+ "memory_mb": {
+  "total": 16285,
+  "largest_free_block": 11743
+ },
+ "verdict": {
+  "can_run_the_lambda_engine": true,
+  "reasons_against": []
+ },
+ "machine_identity": "the network card reports a placeholder address, so the survey image keyed the machine by an id derived from the processor and firmware tables; the Lambda Engine firmware, booted on the same machine, derived the same id",
+ "withheld": "network addresses, machine name and id, disk models, PCI ids, firmware vendor"
+}

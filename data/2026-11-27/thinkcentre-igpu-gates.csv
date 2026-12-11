@@ -1,0 +1,3 @@
+date,gate,integrated_gpu,kernel,size,compared_against,runs,runs_ok,mismatches_per_run
+2026-11-26,2,"Intel HD Graphics 630 (driven by the firmware, no operating system)",compiled compute kernel writing a known integer pattern,256 work-items in 8 groups,the expected values,6,6,0
+2026-11-26,3,"Intel HD Graphics 630 (driven by the firmware, no operating system)","8-bit matrix-vector product, the engine's weight format, one work-item per row",256 rows x 2048 columns,"the CPU's AVX2 answer, bit for bit",6,6,0

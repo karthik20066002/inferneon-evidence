@@ -1,13 +1,13 @@
-Research evidence kit — snapshot 2026-11-13, updated 2026-11-22
+Research evidence kit — snapshot 2026-11-13, updated 2026-12-11
 
 Open START_HERE.html (a standalone page: no network needed) to present or read the evidence.
 FACT_SHEET.txt is the plain-text version. Read EVALUATION_NOTES.txt before quoting numbers.
 
 Contents:
-- claims.csv: every result, its status (measured on the CM4, on the ThinkCentre, on two boards, on the laptop, secondary, not yet measured),
+- claims.csv: every result, its status (measured on the CM4, on the ThinkCentre, on the Uno Q, on two boards, on the laptop, secondary, not yet measured),
   source IDs and its limits. The page and fact sheet are generated from this table.
 - data/: sanitized numeric observations, including data/cm4_generation_runs.csv (all CM4 generation runs cited).
-- sources/: sanitized project records S01–S22, SOURCE_INDEX.csv and public references.
+- sources/: sanitized project records S01–S28, SOURCE_INDEX.csv and public references.
 - figures/: standalone PNG and SVG figures; reproduce_figures.py regenerates them from data/ only.
 - SHA256SUMS: hashes of every file in this folder. Check with: sha256sum -c SHA256SUMS
 
@@ -20,6 +20,9 @@ sources S18–S22 and claims C20–C27 summarise them: Attis on a 2017 ThinkCent
 model served by the ThinkCentre and the CM4 together, the Lambda Engine's verification against reference code,
 LFM3-1.7B measured on the CM4 (C18) and served with identical answers on both machines from one container, and the
 27B model on llama.cpp on the same CM4 as a reference point for the bare-metal firmware (C27).
+
+What changed since 2026-11-22: data/2026-11-27 and 2026-12-11, sources S23–S28 and claims C28–C35 add long-prompt times,
+the integrated GPU computing the CPU's answer, the survey image, and speech to text on an Arduino Uno Q under Linux.
 
 Only this SHAREABLE folder is intended for disclosure. The private provenance mapping is not included. The archive
 contains no research implementation, method documents, training configuration, model weights, private

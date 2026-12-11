@@ -1,0 +1,14 @@
+S26 — Board records: speech to text on the Uno Q (30 Nov, 10-11 Dec)
+
+Evidence type: project-origin per-utterance timing and comparison records.
+Transformation: implementation withheld.
+Published records:
+  data/2026-12-11/unoq-whisper-vs-whisper-cpp.csv  sha256 7119b55360e766b19dd87b83ce5393d8bed271cd5a65f2502cafd57931525a3d
+  data/2026-12-11/unoq-whisper-vs-whisper-cpp-per-utterance.csv  sha256 fd6517369f543bb85250f14561de8228de011b4b30785b2716eb1d65daefc810
+  data/2026-12-11/unoq-whisper-vs-onnxruntime.csv  sha256 41d1fd30eeb79977ad9d39f98a2f9625675beb621ea21335331a70b5736ed887
+
+Whisper-tiny, 101 LibriSpeech utterances, 4 CPU threads: median 2.10 s per utterance against 5.17 s for whisper.cpp at the same precision (2.45x, identical transcripts) and 2.61 s for its fastest 8-bit format (1.24x); faster on 101 of 101
+Under Linux, not bare metal. Model time, audio front end excluded. whisper.cpp's 8-bit changes 18 of 101 transcripts at about the same word error rate, and decodes faster than the Lambda Engine's fp32 decoder.
+
+Same 101 utterances: Lambda Engine median 2.25 s, onnxruntime 3.37 s; both give the same tokens as an f64 reference on 101 of 101; word error rate 8.00%
+Under Linux, not bare metal. One dataset sample, greedy decoding.

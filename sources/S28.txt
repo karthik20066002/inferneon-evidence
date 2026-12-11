@@ -1,0 +1,9 @@
+S28 — Lambda Engine verification, as of 11 Dec
+
+Evidence type: project-origin checkpoint, family and error columns only.
+Transformation: implementation withheld.
+Published records:
+  data/2026-12-11/lambda-engine-tier1-real-weights.csv  sha256 c07843460ec77d59acbc556f1567eb1f773c26b6883f06f3329801ad978d3717
+
+21 published checkpoints on their real weights matched to Hugging Face transformers (f32) in every layer within 1e-4 relative with the same next token at every position; 47 text-model families and 3 vision-language paths on small random models built from published configurations within 5e-5; a speech model (Whisper) on its real weights; SmolVLA against LeRobot; engines generated from config.json identical to the hand-written board engines in 49,829,376 values; tokenizers identical on 3 families; 21 published chat templates rendered identically to transformers on 584 renders
+Laptop only. Agreement with reference implementations, not answer quality. Families on small random models are checked for architecture, not for their real weights.

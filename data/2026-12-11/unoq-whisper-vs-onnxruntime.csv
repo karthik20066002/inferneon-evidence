@@ -1,0 +1,3 @@
+engine,utterances,median_s,token_sequences_same_as_f64_reference,word_error_rate_percent
+Lambda Engine (fp32),101,2.25,101,8.00
+onnxruntime (fp32),101,3.37,101,8.00

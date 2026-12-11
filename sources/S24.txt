@@ -1,0 +1,9 @@
+S24 — Board records: integrated GPU under the firmware (26 Nov)
+
+Evidence type: project-origin board console records; counts and shape only.
+Transformation: implementation withheld.
+Published records:
+  data/2026-11-27/thinkcentre-igpu-gates.csv  sha256 550d9e404363c685dd24beb50ca289299ddc0bdc958c8980ebb0de87443b7db2
+
+With no operating system, on the Intel HD 630: a compiled kernel and an 8-bit matrix-vector product (256 x 2048), 6 runs each, 0 mismatches; the product matches the CPU's answer bit for bit
+One shape. Correctness only, not speed; the model does not run on the GPU.

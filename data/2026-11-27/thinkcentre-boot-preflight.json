@@ -1,0 +1,18 @@
+{
+ "date": "2026-11-27",
+ "machine": "the ThinkCentre",
+ "source": "the Lambda Engine firmware's own boot log and /health, read over the network after it booted (first boot of the image with the boot preflight)",
+ "preflight": {
+  "cpu": "Intel Core i3-7100T, vector (AVX) code on",
+  "logical_cpus_used": "4 of 4",
+  "memory_check": "needed about 8.2 GB free, found 15.7 GB (largest block 11.5 GB): passed",
+  "machine_identity": "derived from the PC itself because the network card reports only a placeholder address"
+ },
+ "model_load": "1770 MiB model container, every tensor checked by SHA-256, loaded in 28 s from the firmware's own copy on the internal SSD",
+ "self_tests": "multicore float and integer self-tests passed",
+ "saved_profile": "the prefill width saved earlier by the board's own sweep was applied at this boot (width 8; the build's default is 4)",
+ "later_image": "the next firmware image ignores a saved profile that does not name the CPU (it kept the build default and asked for a new sweep) and keeps one profile per machine",
+ "ready": true,
+ "not_shown": "the refusal screens (no AVX2, too little memory) were not exercised on a machine",
+ "withheld": "network addresses, machine id and name, system serial, disk model, build labels"
+}

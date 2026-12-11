@@ -1,0 +1,7 @@
+prefill_width,ms_per_token_at_start,ms_per_token_1024_tokens_deep,ms_per_token_mean,logits_bit_identical_to_width_1,recommended
+1,90.5,99.5,95.0,yes,
+2,57.7,66.7,62.2,yes,
+3,53.2,62.0,57.6,yes,
+4,47.2,56.0,51.6,yes,
+6,45.3,54.1,49.7,yes,yes
+8,49.4,58.4,53.9,yes,

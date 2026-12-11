@@ -1,0 +1,14 @@
+S23 — Board records: long prompt and prefill width sweep on the ThinkCentre (26-27 Nov)
+
+Evidence type: project-origin board console records and benchmark records; timing fields only.
+Transformation: implementation withheld.
+Published records:
+  data/2026-11-27/thinkcentre-lambda-engine-2k-prompt.csv  sha256 7f6c802f5ed21daa0a5de732693df4c7bd3062d0d2449c91eeb59671174992dd
+  data/2026-11-27/thinkcentre-prefill-width-sweep.csv  sha256 0b82ea8c98eb8844c85c1021eb896f4a994694aedda2364ff96a67dce8a87595
+  data/2026-11-27/prompt-file-sha256.csv  sha256 d3727bdd0d6972ab78adce1ea61f3f1bcb3db6078ec6abce1cba6c5998410720
+
+LFM3-1.7B on the Lambda Engine reading a cold prompt of about 2,050 tokens: 224.6 s on the 26 Nov batched image, 173.4 s with attention split by head, 102.7 s with a faster batch kernel, about 98 s at the width picked by the board's own sweep
+About reading the prompt, not generating (C25). Builds differ between steps; one or two runs per step; not a controlled experiment. Long prompts are still slow.
+
+Mean 95.0 / 62.2 / 57.6 / 51.6 / 49.7 / 53.9 ms per token at widths 1 / 2 / 3 / 4 / 6 / 8; width 6 picked, applied and saved by the board; logits bit-identical to width 1 at every width
+One sweep, each width timed at the start and 1,024 tokens deep.
