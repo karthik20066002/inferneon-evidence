@@ -4,7 +4,7 @@ Requires Python 3, NumPy and Matplotlib. Does not run or disclose model methods.
 """
 import csv,json,os,tempfile
 from pathlib import Path
-os.environ.setdefault('MPLCONFIGDIR',os.path.join(tempfile.gettempdir(),'ev-evidence-matplotlib'))
+os.environ.setdefault('MPLCONFIGDIR',os.path.join(tempfile.gettempdir(),'inferneon-evidence-matplotlib'))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

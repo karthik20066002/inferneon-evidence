@@ -1,0 +1,9 @@
+S32 — Laptop record: the Lambda Engine split across machines, real LFM3-1.7B weights (1 Dec)
+
+Evidence type: project-origin test record, from the engine's split documentation.
+Transformation: file paths and implementation detail removed.
+
+LFM3-1.7B split across in-process peers on one laptop, against one machine, with a 17-token prefill and 8 greedy
+decode steps. N = 2 (equal and 90/10), N = 3 (1/2/3) and N = 4 (equal) were all bit-identical.
+The existing golden trace test still passes: 21,094,400 values matched the board engine.
+Not a network measurement and no speed claim.

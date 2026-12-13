@@ -1,0 +1,44 @@
+{
+ "what": "Cohere Transcribe 2 Nano speech encoder on the Lambda Engine, Arduino Uno Q CPU (4x Cortex-A53, up to 2.016 GHz), under Linux. One LibriSpeech test-clean clip (1089-134686-0000, 10.4 s), best of 3 runs per row. Error: largest relative difference of the encoder output against Hugging Face transformers 5.27.",
+ "first_port": [
+  {
+   "cores": 4,
+   "encode_s": 4.786,
+   "worst_rel": 8.48e-06
+  },
+  {
+   "cores": 1,
+   "encode_s": 15.814,
+   "worst_rel": 8.48e-06
+  }
+ ],
+ "after_kernel_work": [
+  {
+   "cores": 4,
+   "encode_s": 3.627,
+   "worst_rel": 6.85e-06
+  },
+  {
+   "cores": 3,
+   "encode_s": 4.855,
+   "worst_rel": 8.48e-06
+  },
+  {
+   "cores": 2,
+   "encode_s": 6.941,
+   "worst_rel": 8.48e-06
+  },
+  {
+   "cores": 1,
+   "encode_s": 13.618,
+   "worst_rel": 8.48e-06
+  }
+ ],
+ "four_core_profile": {
+  "encode_s": 3.641,
+  "linears_s": 3.242,
+  "rest_s": 0.398,
+  "linear_gmac": 47.53,
+  "linear_gmac_per_s": 14.66
+ }
+}

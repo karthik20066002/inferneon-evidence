@@ -1,0 +1,10 @@
+S29 — Board record: Cohere Transcribe 2 Nano encoder on the Uno Q (10 Dec)
+
+Evidence type: project-origin timing and error record.
+Transformation: implementation withheld.
+Published records:
+  data/2026-12-14/unoq-cohere-nano-encoder.json  sha256 7f3668bcb5010a29a9ea17e7cdbec922dda8d0888403c74a7fbbbb1482fd83a5
+
+Arduino Uno Q CPU, 4 Cortex-A53 cores, under Linux. One 10.4 s LibriSpeech clip, best of 3 runs.
+First port: 4.786 s on 4 cores, 15.814 s on 1 core; largest relative error against transformers 8.48e-06.
+After kernel work: 3.627 s on 4 cores, 4.855 s on 3, 6.941 s on 2, 13.618 s on 1; largest relative error 6.85e-06 (4 cores) and 8.48e-06 (1 core).

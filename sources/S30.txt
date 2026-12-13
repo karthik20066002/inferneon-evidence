@@ -1,0 +1,12 @@
+S30 — Board record: Whisper-tiny's encoder on the Uno Q's DSP (10 Dec)
+
+Evidence type: project-origin timing and comparison record.
+Transformation: implementation withheld.
+Published records:
+  data/2026-12-14/unoq-whisper-encoder-on-dsp.json  sha256 6efc198574759913d09e2749d719f1058711df1bd6141dd99c0625194f22a65e
+  data/2026-12-14/unoq-whisper-encoder-on-dsp.csv  sha256 87a54bfd789d0168090c89b5eb9cffc56ebfeac33b9a42132e44943aab0bf084
+
+One full 30 s window on the Hexagon DSP (scalar code), 2 DSP threads, under Linux.
+All 576,000 encoder outputs equal the CPU engine's: 0 mismatches, largest relative difference 0.
+105.0 s of DSP time (107.4 s wall for the operations), against 1.63-1.67 s for the CPU engine on 4 cores: about 64x slower. Attention took 69.81 s of the DSP time.
+Reading: Whisper stays on the CPU; the DSP keeps the audio front end (S27).

@@ -1,0 +1,10 @@
+S31 — Board record: repeatability of multi-core runs on the Uno Q (10 Dec)
+
+Evidence type: project-origin repeat measurements.
+Transformation: implementation withheld.
+Published records:
+  data/2026-12-14/unoq-multicore-repeatability.json  sha256 5ff06b391f6cb80880de56fcf2eb69ef5b304fc6c762a9c592eaf44eab776b3d
+
+Encoder outputs differing from the 1-core result, per repeat: 1 core(s): 0, 0, 0, 0; 2 core(s): 0, 0, 0, 0; 3 core(s): 0, 95,956, 96,863, 96,795; 4 core(s): 97,127, 97,358, 96,737, 96,898.
+4-core products with a differing value: 131x2304x768: 33/200 runs; 131x768x2304: 34/200 runs; 131x768x768: 18/200 runs.
+The same 4-core encode is repeatable on x86. Not yet tested with the clock capped.

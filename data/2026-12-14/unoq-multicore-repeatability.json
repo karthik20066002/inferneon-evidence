@@ -1,0 +1,68 @@
+{
+ "what": "Repeatability of multi-core runs on the Arduino Uno Q CPU (same encoder as unoq-cohere-nano-encoder.json).",
+ "finding": "Runs on 3 or 4 cores are not bit-repeatable on this board: an occasional output value of a product is a few units in the last place off. It also happens in independent single-thread products on synchronized threads, without any shared work. The same 4-core encode is repeatable on x86, and 12 single-thread encodes on 4 unsynchronized threads were all identical.",
+ "encode_values_differing_from_one_core": {
+  "1": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "2": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "3": [
+   0,
+   95956,
+   96863,
+   96795
+  ],
+  "4": [
+   97127,
+   97358,
+   96737,
+   96898
+  ]
+ },
+ "four_core_products_runs_with_a_differing_value": {
+  "131x2304x768": "33/200",
+  "131x768x2304": "34/200",
+  "131x768x768": "18/200"
+ },
+ "synchronized_single_thread_products_131x768x768": {
+  "2 threads x 600": [
+   [
+    3,
+    3
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "4 threads x 600": [
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    17,
+    18
+   ]
+  ],
+  "format": "(runs with a differing value, differing values) per thread"
+ },
+ "work_handoff_check": "20000 jobs each at 3 and 4 cores: 0 unwritten or stale elements",
+ "open": "Not yet tested with the clock capped. Until then, 4-core results on this board are timings, not bit-exact claims."
+}

@@ -1,0 +1,11 @@
+{
+ "what": "Whisper-tiny's encoder on the Arduino Uno Q's Hexagon DSP (scalar code, no vector units), fp32, 2 DSP threads, one full 30 s window (3000 frames, LibriSpeech 1089-134686-0000), under Linux. Compared with the Lambda Engine's CPU encoder on the same input.",
+ "outputs_compared": 576000,
+ "mismatches": 0,
+ "max_relative_difference": 0.0,
+ "dsp_seconds": 105.03,
+ "wall_seconds_for_the_ops": 107.39,
+ "cpu_engine_seconds_4_cores": "1.63-1.67",
+ "dsp_vs_cpu": "about 64x slower",
+ "reading": "Whisper stays on the CPU; the DSP keeps the audio front end."
+}
