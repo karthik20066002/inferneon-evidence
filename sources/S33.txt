@@ -1,0 +1,28 @@
+S33 — Laptop record: matched Gemma 3 1B CPU server benchmark vs llama.cpp (2026-12-21)
+
+Evidence type: project-origin matched server benchmark.
+Transformation: paths removed; implementation withheld.
+Published records:
+  data/2026-12-22/ryzen8945hs-gemma3-1b-vs-llama-cpp.json
+
+Host: AMD Ryzen 9 8945HS w/ Radeon 780M Graphics (8c/16t, AVX-512F/VNNI/BF16, Linux 7.3.7-arch1-1, performance governor).
+Configuration: 4 CPU threads (-t 4 / --cores 4), CPU-only (-ngl 0), greedy decoding (temperature 0), prefix caching disabled, no speculative decoding, 1 warmup + 3 timed runs per prompt (medians reported).
+Pinned revisions: inferneon-api 60df989b927562e05f33ec1185c79360a0e9c922; vendor/llama.cpp-upstream fae9ac561f7c20b320d89103be67372381485653.
+
+Server matched medians (tok/s):
+  Q4 (llama-server Q4_0 vs lm_serve q4:32 + q8 embed):
+    llama-server Q4_0:        64-tok prefill 407.14, 512-tok prefill 458.52, decode 68.27 / 65.46
+    lm_serve q4 fast:         64-tok prefill 815.98 (2.00x), 512-tok prefill 841.42 (1.84x), decode 78.82 (1.15x) / 74.47
+    lm_serve q4 exact:        64-tok prefill 69.83, 512-tok prefill 66.65, decode 46.28 / 42.23
+  Q8 (llama-server Q8_0 vs lm_serve q8):
+    llama-server Q8_0:        64-tok prefill 320.54, 512-tok prefill 384.35, decode 47.52 / 45.88
+    lm_serve q8 fast:         64-tok prefill 760.20 (2.37x), 512-tok prefill 776.01 (2.02x), decode 54.25 (1.14x) / 51.97
+    lm_serve q8 exact:        64-tok prefill 151.79, 512-tok prefill 133.55, decode 52.23 (1.10x) / 47.67 (1.04x)
+
+llama-bench reference (-t 4 -ngl 0 -p 64 -p 512 -n 64 -r 3):
+  Q4_0: pp64 439.29, pp512 456.84, tg64 69.73 tok/s
+  Q8_0: pp64 372.07, pp512 399.59, tg64 48.29 tok/s
+
+HF FP32 64-token greedy prefix match (short_64 / long_512):
+  Q4 (llama-server / lm_serve fast / lm_serve exact): 0/64 and 10/64
+  Q8 llama-server: 17/64 and 16/64; lm_serve fast and exact: 13/64 and 16/64

@@ -42,13 +42,23 @@ model runs on it.
 The two-board runs show the split gives the same answers. They do not show a speed-up: on the measured gigabit link, two
 boards were slower than the ThinkCentre alone. C39 is an in-process check on the laptop, not a network run.
 
-9. The Arduino Uno Q (C33-C38)
+9. The Arduino Uno Q (C33-C38, C41-C43)
 These ran under Linux, not bare metal. Speech-to-text times are model time only, on 101 LibriSpeech test-clean
-utterances with greedy decoding. Runs on 3 or 4 cores are not bit-repeatable on this board yet (C38); until the cause is
-found, 4-core figures there are timings, not bit-exact claims. Whisper's encoder on the DSP was exact but about 64x slower
-than the CPU, so it stays on the CPU (C37).
+utterances with greedy decoding (C33-C34), plus one clip for full Cohere Transcribe 2 Nano (C42). Multi-core
+non-repeatability at the stock 2.016 GHz OPP (C38) was resolved on 2026-12-21 by capping scaling_max_freq one step
+down to 1804.8 MHz (0.876 V OPP), which gave 0 differences across all 1-4 cores even starting warmer at 62.5 C (S36).
+Whisper's encoder on the DSP was exact but about 64x slower than the CPU, so it stays on the CPU (C37). On the
+Adreno 702 under Mesa OpenCL, exact float emulation passed with 0 mismatches, but the 1-CU GPU was ~10x slower than
+the 4 CPU cores so the sweep assigned 0 blocks to the GPU (C43). C41 compares llama-bench pp64/tg64 against lm_serve
+50-token prompts and is therefore not a matched harness.
 
-10. Provenance
+10. Matched laptop comparison against llama.cpp (C40)
+Gemma 3 1B ran on the same AMD Ryzen 9 8945HS laptop at 4 CPU threads (-ngl 0, no speculation, prefix cache off,
+1 warmup + 3 timed runs per prompt) through both llama-server and lm_serve on identical 64- and 512-token prompts.
+--numeric fast rounds activations to int8 (matching llama.cpp Q4_0/Q8_0 dot products); --numeric exact skips
+activation quantization and repacking. HF FP32 64-token greedy prefix matches are recorded alongside throughput.
+
+11. Provenance
 The base model, other models and datasets are third-party work (sources/PUBLIC_REFERENCES.txt). Everything here is the
 project's own evidence, not an independent audit or a peer-reviewed publication. Source excerpts keep the measured values
 and drop implementation, training settings, paths and other sensitive context. SHA-256 digests bind the original records;

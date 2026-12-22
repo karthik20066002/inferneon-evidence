@@ -1,0 +1,47 @@
+{
+  "what": "Clock-cap resolution of C38 (multi-core non-repeatability on the Arduino Uno Q, QRB2210, qcom-cpufreq-hw shared policy0 rail across cpus 0..3).",
+  "date": "2026-12-21",
+  "opp_voltages_uv": {
+    "2016000_khz": 940000,
+    "1804800_khz": 876000,
+    "1612800_khz": 820000,
+    "1420800_khz": 764000,
+    "1305600_khz": 736000,
+    "1017600_khz": 664000,
+    "864000_khz": 632000,
+    "614400_khz": 588000,
+    "300000_khz": 588000
+  },
+  "det_probe_sync_4x500": {
+    "2016000_khz_bad_runs_per_thread": [[0, 0], [18, 18], [4, 4], [0, 0]],
+    "1804800_khz_bad_runs_per_thread": [[0, 0], [0, 0], [0, 0], [0, 0]]
+  },
+  "conformer_bench_det": {
+    "2016000_khz_start_temp_c": 40.9,
+    "2016000_khz": {
+      "1": [0, 0, 0, 0],
+      "2": [0, 0, 0, 0],
+      "3": [0, 0, 0, 0],
+      "4": [0, 95384, 97261, 94150]
+    },
+    "1804800_khz_start_temp_c": 62.5,
+    "1804800_khz": {
+      "1": [0, 0, 0, 0],
+      "2": [0, 0, 0, 0],
+      "3": [0, 0, 0, 0],
+      "4": [0, 0, 0, 0]
+    }
+  },
+  "conformer_bench_schedutil_capped_1804800_khz": {
+    "temp_before_c": 44.3,
+    "temp_after_c": 51.5,
+    "runs": [
+      {"cores": 4, "encode_s": 6.353, "worst_rel": 8.48e-6, "bits_equal_4_cores": true},
+      {"cores": 1, "encode_s": 15.310, "worst_rel": 8.48e-6, "bits_equal_4_cores": true},
+      {"cores": 2, "encode_s": 8.935, "worst_rel": 8.48e-6, "bits_equal_4_cores": true},
+      {"cores": 3, "encode_s": 7.454, "worst_rel": 8.48e-6, "bits_equal_4_cores": true}
+    ]
+  },
+  "usb_power_note": "typec/port0 operated in default non-PD sink mode during the test.",
+  "board_left_at": "Restored to stock schedutil (300000-2016000 kHz)."
+}

@@ -1,0 +1,20 @@
+S34 — Board record: Gemma 3 1B on the Arduino Uno Q CPU vs llama.cpp (2026-12-18)
+
+Evidence type: project-origin board timing run (interleaved, different harnesses).
+Transformation: implementation withheld.
+Published records:
+  data/2026-12-22/unoq-gemma3-1b-vs-llama-cpp.json
+
+Hardware: Arduino Uno Q (4x Cortex-A53, up to 2.016 GHz), governor schedutil, under Linux, 4 CPU threads.
+llama.cpp ran llama-bench pp64/tg64; Lambda Engine ran lm_serve with a 50-token prompt and 64 generated tokens (--no-reuse).
+Medians (tok/s):
+  Q4_0 (llama-bench): pp64 10.05, tg64 5.91
+  Lambda q4 fast:     pp50 9.99,  tg64 6.27
+  Lambda q4 exact:    pp50 6.21,  tg64 4.25
+  Q8_0 (llama-bench): pp64 9.34,  tg64 5.33
+  Lambda q8 fast:     pp50 10.47, tg64 5.44
+  Lambda q8 exact:    pp50 3.23,  tg64 1.79
+  Lambda q4g64 fast:  pp50 10.66, tg64 7.11
+  Lambda q4g128 fast: pp50 11.40, tg64 6.86
+
+Limits: different prompt harnesses; measured at stock 2.016 GHz max clock prior to C38 clock-cap test.

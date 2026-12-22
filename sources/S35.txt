@@ -1,0 +1,11 @@
+S35 — Board record: full Cohere Transcribe 2 Nano speech-to-text on the Uno Q (2026-12-18)
+
+Evidence type: project-origin board measurement.
+Transformation: implementation withheld.
+Published records:
+  data/2026-12-22/unoq-cohere-nano-end-to-end.json
+
+LibriSpeech clip 1089-134686-0000 (10.435 s, 1043 frames, 51 decoded tokens), 4 Cortex-A53 cores under Linux, load 14.5 s.
+Two direct runs: front end 0.160 / 0.159 s, encoder 3.677 / 3.679 s, decoder 1.919 / 1.921 s, total 5.756 / 5.759 s (real-time factor 0.552).
+Padded real-time replay (11.0 s speech): front end 0.21 s, encoder 3.84 s, decoder 1.92 s (51 tokens); 6.00 s end-of-speech to text.
+Transcript matches the transformers reference word for word. No speed baseline on the board; measured with front-end dither off and at stock 2.016 GHz max clock.

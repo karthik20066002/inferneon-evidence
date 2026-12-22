@@ -1,0 +1,59 @@
+{
+  "what": "Gemma 3 1B on Arduino Uno Q (4x Cortex-A53, up to 2.016 GHz, governor schedutil, Linux). Interleaved llama.cpp (llama-bench pp64/tg64, -t 4 -r 3) and Lambda Engine (lm_serve, 50-token prompt, 64 generated tokens, --cores 4 --no-reuse). Not a matched harness.",
+  "date": "2026-12-18",
+  "runs_tok_per_s": {
+    "llama_cpp_q4_0": {
+      "pp64": [10.04, 10.07],
+      "pp64_median": 10.05,
+      "tg64": [5.90, 5.92],
+      "tg64_median": 5.91
+    },
+    "lambda_q4_fast": {
+      "pp50": [10.05, 10.05, 9.97, 9.98, 9.99, 9.80],
+      "pp50_median": 9.99,
+      "tg64": [6.30, 6.33, 6.33, 6.19, 6.24, 6.18],
+      "tg64_median": 6.27
+    },
+    "lambda_q4_exact": {
+      "pp50": [6.21, 6.22, 6.21],
+      "pp50_median": 6.21,
+      "tg64": [4.25, 4.24, 4.26],
+      "tg64_median": 4.25
+    },
+    "llama_cpp_q8_0": {
+      "pp64": [9.34, 9.33],
+      "pp64_median": 9.34,
+      "tg64": [5.33, 5.33],
+      "tg64_median": 5.33
+    },
+    "lambda_q8_fast": {
+      "pp50": [9.66, 10.59, 11.15, 10.44, 10.50, 10.44],
+      "pp50_median": 10.47,
+      "tg64": [5.44, 5.26, 5.45, 5.51, 5.49, 5.43],
+      "tg64_median": 5.44
+    },
+    "lambda_q8_exact": {
+      "pp50": [3.23, 3.24, 3.22],
+      "pp50_median": 3.23,
+      "tg64": [1.79, 1.79, 1.76],
+      "tg64_median": 1.79
+    },
+    "lambda_q4g64_fast": {
+      "pp50": [10.72, 10.64, 10.66],
+      "pp50_median": 10.66,
+      "tg64": [7.11, 7.01, 7.11],
+      "tg64_median": 7.11
+    },
+    "lambda_q4g128_fast": {
+      "pp50": [11.40, 11.38, 11.66],
+      "pp50_median": 11.40,
+      "tg64": [6.94, 6.74, 6.86],
+      "tg64_median": 6.86
+    }
+  },
+  "limits": [
+    "Under Linux, not bare metal.",
+    "Harnesses differ: llama-bench pp64/tg64 vs lm_serve 50-token prompt and 64-token generation.",
+    "Ran at stock 2.016 GHz max clock before the C38 clock-cap test (timings, not bit-exact repeatability claims)."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "what": "Gemma 3 1B matched 4-thread CPU benchmark: llama.cpp vs Lambda Engine (lm_serve) on AMD Ryzen 9 8945HS (8c/16t, AVX-512F/VNNI/BF16, Linux 7.3.7-arch1-1, performance governor). CPU-only (-ngl 0), 4 threads (-t 4 / --cores 4), greedy decoding (temperature 0), prefix caching disabled, no speculative decoding, 1 warmup + 3 timed runs per prompt.",
+  "date": "2026-12-21",
+  "pinned_revisions": {
+    "inferneon_api": "60df989b927562e05f33ec1185c79360a0e9c922",
+    "llama_cpp_upstream": "fae9ac561f7c20b320d89103be67372381485653",
+    "compilers": "rustc 1.99.0 (b940084d7 2026-09-28), GCC 16.2.1 20260810"
+  },
+  "model_sizes_bytes": {
+    "gemma3_1b_q4_0_gguf": 720425760,
+    "gemma3_1b_q4_q8embed_ifnc": 749289472,
+    "gemma3_1b_q8_0_gguf": 1069306656,
+    "gemma3_1b_q8_ifnc": 1098199040
+  },
+  "server_matched_medians_tok_per_s": {
+    "llama_server_q4_0": {
+      "short_64": {"prefill": 407.14, "decode": 68.27},
+      "long_512": {"prefill": 458.52, "decode": 65.46}
+    },
+    "lm_serve_q4_fast": {
+      "short_64": {"prefill": 815.98, "decode": 78.82},
+      "long_512": {"prefill": 841.42, "decode": 74.47}
+    },
+    "lm_serve_q4_exact": {
+      "short_64": {"prefill": 69.83, "decode": 46.28},
+      "long_512": {"prefill": 66.65, "decode": 42.23}
+    },
+    "llama_server_q8_0": {
+      "short_64": {"prefill": 320.54, "decode": 47.52},
+      "long_512": {"prefill": 384.35, "decode": 45.88}
+    },
+    "lm_serve_q8_fast": {
+      "short_64": {"prefill": 760.20, "decode": 54.25},
+      "long_512": {"prefill": 776.01, "decode": 51.97}
+    },
+    "lm_serve_q8_exact": {
+      "short_64": {"prefill": 151.79, "decode": 52.23},
+      "long_512": {"prefill": 133.55, "decode": 47.67}
+    }
+  },
+  "llama_bench_avg_tok_per_s": {
+    "q4_0": {"pp64": 439.29, "pp512": 456.84, "tg64": 69.73},
+    "q8_0": {"pp64": 372.07, "pp512": 399.59, "tg64": 48.29}
+  },
+  "hf_fp32_token_prefix_match_of_64": {
+    "llama_server_q4_0": {"short_64": 0, "long_512": 10},
+    "lm_serve_q4_fast": {"short_64": 0, "long_512": 10},
+    "lm_serve_q4_exact": {"short_64": 0, "long_512": 10},
+    "llama_server_q8_0": {"short_64": 17, "long_512": 16},
+    "lm_serve_q8_fast": {"short_64": 13, "long_512": 16},
+    "lm_serve_q8_exact": {"short_64": 13, "long_512": 16}
+  },
+  "limits": [
+    "4 CPU threads on an 8-core laptop; 8-thread scaling not measured here.",
+    "fast mode rounds activations to int8 (same numerical class as llama.cpp Q4_0/Q8_0 dot products); exact mode skips activation quantization and repacking.",
+    "Speculative decoding (--spec) excluded because llama.cpp ran without a draft model.",
+    "Q4 container uses 4-bit group-32 weights with 8-bit group-32 embeddings (715 MiB vs 688 MiB for llama.cpp Q4_0).",
+    "Peak observed CPU Tctl 95.2 C during q4 exact, 77-88 C otherwise."
+  ]
+}

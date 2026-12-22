@@ -1,5 +1,5 @@
 InferNEON — evidence fact sheet
-Snapshot 2026-12-14. Results only; implementation withheld.
+Snapshot 2026-12-22. Results only; implementation withheld.
 
 InferNEON is firmware that boots a Raspberry Pi Compute Module 4 (8 GB, four Cortex-A72 cores at 1.5 GHz) and a 2017
 Lenovo ThinkCentre office PC straight into a language-model server, with no operating system. The Lambda Engine builds a
@@ -87,8 +87,17 @@ On the Arduino Uno Q, under Linux
 - Whisper's encoder on the DSP: exact, but 64x slower (C37): Every one of 576,000 encoder outputs equals the CPU engine's. But the DSP took 105.0 s per 30 s window against 1.63–1.67 s on the 4 CPU cores, about 64x slower. Whisper stays on the CPU; the DSP keeps the audio front end (C35).
   Limits: One window, 2 DSP threads, under Linux, scalar DSP code. Reported because it is the measured result. Sources: S30.
 
-- Multi-core runs on the Uno Q are not bit-repeatable yet (C38): Encodes on 3 or 4 cores differed from the 1-core result in 95,956 to 97,358 values per run (1 and 2 cores: none). In 4-core matrix products, 18 to 34 of 200 runs had a differing value. The same 4-core encode is repeatable on x86.
-  Limits: Cause not found yet; a test with the clock capped is pending. The token comparisons in C33 and C34 were observed directly. Sources: S31.
+- Multi-core non-repeatability on the Uno Q resolved by capping the clock (C38): At stock 2016000 kHz (0.940 V OPP), 3- and 4-core runs differed from 1 core in 95,956 to 97,358 values (det_probe sync 4x500: [(0, 0), (18, 18), (4, 4), (0, 0)]; conformer_bench 4 cores from 40.9 C: [0, 95384, 97261, 94150]). Capping one OPP step to 1804800 kHz (0.876 V OPP) eliminated every error, even starting hotter at 62.5 C (det_probe sync: [(0, 0), (0, 0), (0, 0), (0, 0)]; conformer_bench cores 1-4: [0, 0, 0, 0] and bits_equal_4_cores: true under schedutil max_freq=1804800).
+  Limits: Board-level voltage/timing margin at the 2.016 GHz OPP (not thermal: 1804.8 MHz passed at 62.5 C). One board tested; left restored to stock schedutil (300000-2016000 kHz). Sources: S31, S36.
+
+- Gemma 3 1B on the Uno Q CPU against llama.cpp (C41): 4 threads under Linux (schedutil, 2.016 GHz max), medians: llama-bench Q4_0 10.05 pp64 / 5.91 tg64 vs lm_serve q4 fast 9.99 pp50 / 6.27 tg64 (exact 6.21 / 4.25); llama-bench Q8_0 9.34 pp64 / 5.33 tg64 vs lm_serve q8 fast 10.47 pp50 / 5.44 tg64 (exact 3.23 / 1.79); lm_serve q4g64 fast 10.66 / 7.11 and q4g128 fast 11.40 / 6.86 tok/s.
+  Limits: Harnesses differ (llama-bench pp64/tg64 vs lm_serve 50-token prompt / 64-token generation). Measured at stock 2.016 GHz prior to the C38 clock-cap test. Sources: S34.
+
+- Full Cohere Transcribe 2 Nano speech to text on the Uno Q (C42): 10.435 s LibriSpeech clip (1043 frames, 51 decoded tokens), 4 Cortex-A53 cores under Linux, load 14.5 s: front end 0.160/0.159 s, encoder 3.677/3.679 s, decoder 1.919/1.921 s, total 5.756/5.759 s (real-time factor 0.552). Padded real-time replay (11.0 s speech): 6.00 s end-of-speech to text. Transcript matches transformers word for word.
+  Limits: One clip, under Linux, no speed baseline on the board; measured with front-end dither off and at stock 2.016 GHz (see C38). Sources: S35.
+
+- Adreno 702 OpenCL exactness gates and CPU/GPU sweep (C43): Under Linux and Mesa 25.2.6 (rusticl), plain fp32 q8mv failed (137/256 and 1081/2048 rows) because mad.f32 is unfused and fp32 denormals are flushed. Exact integer-ALU fp32 emulation passed 200,000 unit cases (0/0/0 mismatches; fix-up-off control: 46,172 mul) and int7mv/q8mv_exact matched CPU NEON with 0 mismatches. int7 CPU/GPU sweep (0 mismatches): 2560x2560 CPU 1.072 ms vs GPU 10.409 ms; 2560x10240 CPU 3.265 ms vs GPU 35.737 ms; combined chose 0 GPU blocks on both.
+  Limits: Under Linux and Mesa OpenCL, not bare metal. One-CU GPU was ~10x slower than 4 CPU cores under Mesa dispatch overhead, so no GPU speedup was measured. Sources: S37.
 
 On two machines together
 ------------------------
@@ -129,6 +138,9 @@ On the laptop (off-board)
 
 - One model split across machines, checked on the laptop (C39): LFM3-1.7B split 2 ways (equal and 90/10), 3 ways (1/2/3) and 4 ways (equal) gave logits bit-identical to one machine over a 17-token prompt and 8 generated tokens.
   Limits: In-process on one laptop, not over a network. No speed claim; speed across real machines is not measured yet. Sources: S32.
+
+- Gemma 3 1B against llama.cpp, matched 4-thread CPU server benchmark (C40): AMD Ryzen 9 8945HS, 4 threads, CPU-only, no speculation, prefix cache off, 1 warmup + 3 timed runs (medians). Q4 (Q4_0 vs q4:32 + q8 embed): lm_serve fast 815.98/841.42 tok/s prefill (2.00x/1.84x vs llama-server 407.14/458.52) and 78.82/74.47 tok/s decode (1.15x/1.14x vs 68.27/65.46); exact 69.83/66.65 prefill and 46.28/42.23 decode. Q8 (Q8_0 vs q8): lm_serve fast 760.20/776.01 prefill (2.37x/2.02x vs 320.54/384.35) and 54.25/51.97 decode (1.14x/1.13x vs 47.52/45.88); exact 151.79/133.55 prefill and 52.23/47.67 decode (1.10x/1.04x vs llama-server Q8_0). llama-bench Q4_0: 439.29/456.84/69.73; Q8_0: 372.07/399.59/48.29 tok/s.
+  Limits: Laptop CPU, 4 of 8 cores; fast mode rounds activations to int8 (same class as llama.cpp dot products), exact skips activation quantization. Q4 container is 715 MiB vs 688 MiB GGUF. Peak Tctl 95.2 C during q4 exact. Prefix match vs HF FP32 (of 64): Q4 0/10 for all three; Q8 llama-server 17/16, lm_serve fast and exact 13/16. Sources: S33.
 
 Secondary record
 ----------------

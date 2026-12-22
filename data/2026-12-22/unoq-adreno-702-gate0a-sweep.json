@@ -1,0 +1,24 @@
+{
+  "what": "Adreno 702 OpenCL exactness gates and CPU/GPU split sweep on the Arduino Uno Q (QRB2210, Debian 13, kernel 6.16.7, Mesa 25.2.6 rusticl).",
+  "date": "2026-11-29",
+  "fp32_hardware_check": {
+    "cl_device_single_fp_config": ["inf_nan", "round_nearest"],
+    "plain_q8mv_mismatches_256x2048": "137/256",
+    "plain_q8mv_mismatches_2048x2048": "1081/2048",
+    "cause": "mad.f32 is unfused and fp32 denormals are flushed"
+  },
+  "exact_emulation_gates": {
+    "fp32_unit_cases_200000": {"mul": 0, "add": 0, "fma": 0, "control_fixup_off_mul": 46172},
+    "int7mv_mismatches": 0,
+    "q8mv_exact_mismatches": 0
+  },
+  "int7_cpu_gpu_sweep": {
+    "total_mismatches": 0,
+    "2560x2560": {"cpu_best_s": 0.001072, "gpu_best_s": 0.010409, "combined_gpu_blocks": 0},
+    "2560x10240": {"cpu_best_s": 0.003265, "gpu_best_s": 0.035737, "combined_gpu_blocks": 0}
+  },
+  "limits": [
+    "Under Linux and Mesa OpenCL, not bare metal.",
+    "One-CU GPU kernel was ~10x slower than 4 CPU cores under Mesa dispatch overhead, so the sweep assigned 0 blocks to the GPU."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "what": "Full Cohere Transcribe 2 Nano speech-to-text pipeline (log-mel front end + conformer encoder + text decoder) on Arduino Uno Q (4 Cortex-A53 cores, Linux). LibriSpeech clip 1089-134686-0000 (10.435 s, 1043 frames, 51 decoded tokens).",
+  "date": "2026-12-18",
+  "load_s": 14.5,
+  "runs": [
+    {"front_s": 0.160, "enc_s": 3.677, "dec_s": 1.919, "total_s": 5.756, "rtf": 0.552},
+    {"front_s": 0.159, "enc_s": 3.679, "dec_s": 1.921, "total_s": 5.759, "rtf": 0.552}
+  ],
+  "realtime_replay": {
+    "speech_s": 11.0,
+    "front_s": 0.21,
+    "enc_s": 3.84,
+    "dec_s": 1.92,
+    "tokens": 51,
+    "end_of_speech_to_text_s": 6.00
+  },
+  "transcript_matches_transformers": true,
+  "transcript": "He hoped there would be stew for dinner, turnips and carrots, and bruised potatoes, and fat mutton pieces to be ladled out in thick, peppered, flour-fattened sauce.",
+  "limits": [
+    "Under Linux, not bare metal.",
+    "One clip (two direct runs and one padded real-time replay). No live microphone speech transcribed in this record.",
+    "No speed baseline: no other engine runs this model on the board.",
+    "Measured with front-end dither off and at stock 2.016 GHz max clock (see C38)."
+  ]
+}

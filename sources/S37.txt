@@ -1,0 +1,12 @@
+S37 — Board record: Adreno 702 OpenCL exactness gates and CPU/GPU sweep on the Uno Q (2026-11-29)
+
+Evidence type: project-origin board measurement (Linux, Mesa 25.2.6 rusticl).
+Transformation: implementation withheld.
+Published records:
+  data/2026-12-22/unoq-adreno-702-gate0a-sweep.json
+
+Plain fp32 q8mv failed on Adreno 702 (137/256 rows on 256x2048; 1081/2048 on 2048x2048) because mad.f32 is unfused and fp32 denormals are flushed.
+With exact integer-ALU fp32 emulation: 200,000 unit cases had 0 mul, 0 add, 0 fma mismatches (control with fix-up disabled: 46,172 mul mismatches); int7mv and q8mv_exact had 0 mismatches against CPU NEON.
+int7 CPU/GPU sweep (0 mismatches across the entire sweep):
+  2560x2560:  CPU best 1.072 ms, GPU best 10.409 ms, combined chose 0 GPU blocks
+  2560x10240: CPU best 3.265 ms, GPU best 35.737 ms, combined chose 0 GPU blocks
