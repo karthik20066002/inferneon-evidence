@@ -4,7 +4,7 @@ Snapshot 2026-12-23. Results only; implementation withheld.
 InferNEON is firmware that boots a Raspberry Pi Compute Module 4 (8 GB, four Cortex-A72 cores at 1.5 GHz) and a 2017
 Lenovo ThinkCentre office PC straight into a language-model server, with no operating system. The Lambda Engine builds a
 model's inference engine from its published files (config.json, weights, tokenizer, chat template). Speech to text is also
-measured on an Arduino Uno Q, under Linux. Every result below has a claim ID, its limits and its source records.
+measured on an Arduino Uno Q, and one model is split across desktop PCs, both under Linux. Every result below has a claim ID, its limits and its source records.
 
 On the Raspberry Pi CM4, bare metal
 -----------------------------------
@@ -99,13 +99,22 @@ On the Arduino Uno Q, under Linux
 - Adreno 702 OpenCL exactness gates and CPU/GPU sweep (C43): Under Linux and Mesa 25.2.6 (rusticl), plain fp32 q8mv failed (137/256 and 1081/2048 rows) because mad.f32 is unfused and fp32 denormals are flushed. Exact integer-ALU fp32 emulation passed 200,000 unit cases (0/0/0 mismatches; fix-up-off control: 46,172 mul) and int7mv/q8mv_exact matched CPU NEON with 0 mismatches. int7 CPU/GPU sweep (0 mismatches): 2560x2560 CPU 1.072 ms vs GPU 10.409 ms; 2560x10240 CPU 3.265 ms vs GPU 35.737 ms; combined chose 0 GPU blocks on both.
   Limits: Under Linux and Mesa OpenCL, not bare metal. One-CU GPU was ~10x slower than 4 CPU cores under Mesa dispatch overhead, so no GPU speedup was measured. Sources: S37.
 
-On two machines together
-------------------------
+On several machines together
+----------------------------
 - One model on two machines (C22): The ThinkCentre and the CM4 served Attis together with the layers split between them, giving the same text as one board at 0.906 s/token. With every matrix split by rows in proportion to measured speed, the logits matched one machine bit for bit; link round trip 137 µs (median).
   Limits: Shows the split is correct, not faster: on this link, two boards were slower than the ThinkCentre alone. Sources: S19.
 
 - One container, two architectures, the same answers (C26): One LFM3 container serves on the CM4 (ARM) and the ThinkCentre (x86) with the generated engine. The three 32-token answers are identical on both machines and identical to the hand-written board engine.
   Limits: Three prompts. Identical text, not a quality evaluation. Sources: S21.
+
+- A 32B model too big for one PC's memory, split across PCs (C45): Qwen3-32B in 8-bit has 32.42 GiB of weights; each PC (Intel i7-13700, Linux, 1 Gbit/s Ethernet) has 31.02 GiB of memory. Split across two PCs it generates 0.782 tok/s using at most 16.64 GiB per PC; across four, 1.174 tok/s using at most 8.72 GiB (1.50x). All 12 answers, 384 tokens, were identical across layouts.
+  Limits: Under Linux, not bare metal. One 33-token prompt, 32 generated tokens, 3 repeats. Reading the prompt was slower on four PCs than on two (27.0 s against 18.5 s). No speed for one PC: that attempt stopped at a memory limit set by the test, not at the hardware's. The weights exceed one PC's memory by 4.5%, and a 4-bit version would fit on one PC. No other engine was run on these PCs. Answers were compared between layouts, not with the original 16-bit model. Sources: S39.
+
+- Many requests at once on one, two and four PCs (C46): With a full copy of a small model on every PC (two copies per PC) and 8 requests at a time, total output was 15.67 tok/s on one PC, 31.03 on two (1.98x) and 61.61 on four (3.93x). All 312 timed responses matched their references in every token.
+  Limits: This is load balancing between independent copies, not one model split across PCs: with 4 requests, one copy split over four PCs gave 13.68 tok/s against 14.59 for one PC alone. Synthetic weights, so the text is meaningless. Short prompts, 3 bursts per setting, under Linux. The first 8-request run failed with a connection reset of unconfirmed cause and is excluded; reruns opened connections before timing. Sources: S40.
+
+- Splitting a model that already fits on one PC does not help at full load (C47): One request on a 1.8 GB model: with 8 threads per PC, two PCs gave 17.42 tok/s against 17.45 on one (1.00x). The best case was 1.34x with 1 thread per PC. With 8 single-thread processes per PC, two PCs ran at 0.60x and four at 0.23x the speed of one.
+  Limits: Reported because it is the measured result. Synthetic weights, 64 generated tokens, 3 to 5 repeats, 1 Gbit/s Ethernet, under Linux. An older split mode was slower still: 0.48x on two PCs with 8 threads each. Sources: S41.
 
 On the laptop (off-board)
 -------------------------
@@ -137,7 +146,7 @@ On the laptop (off-board)
   Limits: Laptop only. Agreement with reference code, not answer quality. Families on small random models are checked for architecture, not for their real weights. Sources: S20, S28.
 
 - One model split across machines, checked on the laptop (C39): LFM3-1.7B split 2 ways (equal and 90/10), 3 ways (1/2/3) and 4 ways (equal) gave logits bit-identical to one machine over a 17-token prompt and 8 generated tokens.
-  Limits: In-process on one laptop, not over a network. No speed claim; speed across real machines is not measured yet. Sources: S32.
+  Limits: In-process on one laptop, not over a network. No speed claim here; speeds across real PCs are in C45 and C47. Sources: S32.
 
 - Gemma 3 1B against llama.cpp, matched 4-thread CPU server benchmark (C40): AMD Ryzen 9 8945HS, 4 threads, CPU-only, no speculation, prefix cache off, 1 warmup + 3 timed runs (medians). Q4 (Q4_0 vs q4:32 + q8 embed): lm_serve fast 815.98/841.42 tok/s prefill (2.00x/1.84x vs llama-server 407.14/458.52) and 78.82/74.47 tok/s decode (1.15x/1.14x vs 68.27/65.46); exact 69.83/66.65 prefill and 46.28/42.23 decode. Q8 (Q8_0 vs q8): lm_serve fast 760.20/776.01 prefill (2.37x/2.02x vs 320.54/384.35) and 54.25/51.97 decode (1.14x/1.13x vs 47.52/45.88); exact 151.79/133.55 prefill and 52.23/47.67 decode (1.10x/1.04x vs llama-server Q8_0). llama-bench Q4_0: 439.29/456.84/69.73; Q8_0: 372.07/399.59/48.29 tok/s.
   Limits: Laptop CPU, 4 of 8 cores; fast mode rounds activations to int8 (same class as llama.cpp dot products), exact skips activation quantization. Q4 container is 715 MiB vs 688 MiB GGUF. Peak Tctl 95.2 C during q4 exact. Prefix match vs HF FP32 (of 64): Q4 0/10 for all three; Q8 llama-server 17/16, lm_serve fast and exact 13/16. Sources: S33.
@@ -154,7 +163,9 @@ Not shown yet
 -------------
 - Answer quality on an independent benchmark. Matching a reference model's text shows the board computes the same thing; it does not grade the answers.
 - Repeatability with uncertainty. Most rows are one run on one machine, with no confidence intervals.
-- A speed-up from several machines together. The splits give the same answers (C22, C39); on the one real link measured, two boards were slower than one.
+- A speed-up from splitting a model that already fits on one machine, beyond 1.34x with one thread per PC (C47). Four PCs were 1.50x
+  faster than two on a model too big for one (C45), with no one-PC speed to compare against.
+- The split against another engine on the same machines, or on a model that would not fit on one PC even in 4-bit.
 - A model running on the integrated GPU. The GPU computes one product correctly (C30); no model runs there.
 - Energy, temperature over long runs, and long-term reliability.
 - Any cost advantage over other hardware, and production use.

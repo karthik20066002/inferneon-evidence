@@ -1,0 +1,26 @@
+S39 — Four-PC record: Qwen3-32B split across two and four PCs (2026-12-23)
+
+Evidence type: project-origin measurement (Linux).
+Transformation: machine names, addresses and paths removed; implementation withheld.
+Published records:
+  data/2026-12-23/four-pcs-qwen3-32b-split.json
+
+Hardware: four identical desktop PCs, Intel Core i7-13700 (8 performance cores used), 31.02 GiB RAM, no swap, 1 Gbit/s Ethernet.
+Model: Qwen/Qwen3-32B, revision 9216db5781bf21249d130ec9da846c4624c16137, converted to 8-bit; 32.42 GiB of weights.
+Workload: one 33-token prompt, 32 greedy tokens, 3 repeats per layout. Loading is outside the timing.
+
+Medians:
+  one model on 2 PCs:         decode 0.782 tok/s, prompt 18.5 s, peak process memory 16.64 GiB per PC
+  one model on 4 PCs:         decode 1.174 tok/s, prompt 27.0 s, peak process memory 8.72 GiB per PC
+  two copies, 2 PCs each:     decode 0.775 tok/s per request, 1.041 tok/s in total with the prompt included
+On 4 PCs a token takes 0.852 s, of which the slowest worker computes for 0.381 s. The rest is communication and waiting;
+the split between those two was not measured.
+
+Correctness: 12 answers (384 tokens) identical in every token and winning score across layouts. On Qwen3-0.6B, every
+vocabulary logit matched the unsplit engine at 30 positions.
+
+Limits:
+  The one-PC attempt stopped at a memory limit set by the test. It shows neither a hardware out-of-memory nor a speed.
+  The weights exceed one PC's memory by 4.5%. A 4-bit version of this model would fit on one PC.
+  No other engine was run on these PCs. No comparison with the original 16-bit weights.
+  The PCs were shared; they were checked for other load before the runs.

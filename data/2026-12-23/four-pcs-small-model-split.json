@@ -1,0 +1,121 @@
+{
+ "date": "2026-12-22",
+ "hardware": "four identical desktop PCs (Intel Core i7-13700, 8 performance cores used, 31.02 GiB RAM, no swap), 1 Gbit/s Ethernet, Linux",
+ "model": "synthetic 8-bit weights in an LFM3-1.2B shape, 1,837,731,840 bytes (speed test only: the text is meaningless)",
+ "workload": "one request at a time, 17-token prompt, 64 decode tokens",
+ "threads_per_pc_five_repeats": [
+  {
+   "threads_per_pc": 1,
+   "one_pc_tok_s": 8.61,
+   "two_pcs_tok_s": 11.52,
+   "speedup": 1.339
+  },
+  {
+   "threads_per_pc": 4,
+   "one_pc_tok_s": 16.95,
+   "two_pcs_tok_s": 17.3,
+   "speedup": 1.021
+  },
+  {
+   "threads_per_pc": 8,
+   "one_pc_tok_s": 17.45,
+   "two_pcs_tok_s": 17.42,
+   "speedup": 0.998
+  }
+ ],
+ "processes_per_pc_three_repeats": [
+  {
+   "pcs": 1,
+   "processes_per_pc": 1,
+   "tok_s": 7.74,
+   "speedup_vs_one_pc": 1.0
+  },
+  {
+   "pcs": 1,
+   "processes_per_pc": 2,
+   "tok_s": 12.77,
+   "speedup_vs_one_pc": 1.0
+  },
+  {
+   "pcs": 1,
+   "processes_per_pc": 4,
+   "tok_s": 14.6,
+   "speedup_vs_one_pc": 1.0
+  },
+  {
+   "pcs": 1,
+   "processes_per_pc": 8,
+   "tok_s": 16.25,
+   "speedup_vs_one_pc": 1.0
+  },
+  {
+   "pcs": 2,
+   "processes_per_pc": 1,
+   "tok_s": 6.72,
+   "speedup_vs_one_pc": 0.868
+  },
+  {
+   "pcs": 2,
+   "processes_per_pc": 2,
+   "tok_s": 8.63,
+   "speedup_vs_one_pc": 0.676
+  },
+  {
+   "pcs": 2,
+   "processes_per_pc": 4,
+   "tok_s": 6.56,
+   "speedup_vs_one_pc": 0.449
+  },
+  {
+   "pcs": 2,
+   "processes_per_pc": 8,
+   "tok_s": 9.8,
+   "speedup_vs_one_pc": 0.603
+  },
+  {
+   "pcs": 4,
+   "processes_per_pc": 1,
+   "tok_s": 3.39,
+   "speedup_vs_one_pc": 0.438
+  },
+  {
+   "pcs": 4,
+   "processes_per_pc": 2,
+   "tok_s": 2.8,
+   "speedup_vs_one_pc": 0.22
+  },
+  {
+   "pcs": 4,
+   "processes_per_pc": 4,
+   "tok_s": 8.39,
+   "speedup_vs_one_pc": 0.575
+  },
+  {
+   "pcs": 4,
+   "processes_per_pc": 8,
+   "tok_s": 3.73,
+   "speedup_vs_one_pc": 0.229
+  }
+ ],
+ "note": "The two tables use different partitions, so compare speeds within a table only.",
+ "older_split_mode_five_repeats": [
+  {
+   "threads_per_pc": 1,
+   "one_pc_tok_s": 8.68,
+   "two_pcs_tok_s": 7.14,
+   "speedup": 0.822
+  },
+  {
+   "threads_per_pc": 4,
+   "one_pc_tok_s": 16.75,
+   "two_pcs_tok_s": 8.74,
+   "speedup": 0.522
+  },
+  {
+   "threads_per_pc": 8,
+   "one_pc_tok_s": 18.05,
+   "two_pcs_tok_s": 8.71,
+   "speedup": 0.483
+  }
+ ]
+}

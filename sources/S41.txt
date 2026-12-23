@@ -1,0 +1,21 @@
+S41 — Four-PC record: splitting a small model across PCs (2026-12-22)
+
+Evidence type: project-origin measurement (Linux).
+Transformation: machine names, addresses and paths removed; implementation withheld.
+Published records:
+  data/2026-12-23/four-pcs-small-model-split.json
+
+Hardware: as S39. Model: as S40. Workload: one request at a time, 17-token prompt, 64 generated tokens.
+
+Threads per PC, one PC against two (5 repeats, medians):
+  1 thread:  8.61 against 11.52 tok/s (1.34x)
+  4 threads: 16.95 against 17.30 tok/s (1.02x)
+  8 threads: 17.45 against 17.42 tok/s (1.00x)
+  Older split mode, 8 threads: 18.05 against 8.71 tok/s (0.48x)
+
+Eight single-thread processes per PC (3 repeats, medians):
+  1 PC 16.25 tok/s, 2 PCs 9.80 (0.60x), 4 PCs 3.73 (0.23x)
+The full grid of 12 settings is in the data file. The two tables use different partitions: compare within a table only.
+
+Limits: synthetic weights; short context; shared PCs. The four-PC runs were repeated on two replacement PCs after another
+job started on one of the first set; the affected runs are excluded.

@@ -1,0 +1,85 @@
+{
+ "date": "2026-12-23",
+ "hardware": "four identical desktop PCs (Intel Core i7-13700, 8 performance cores used, 31.02 GiB RAM, no swap), 1 Gbit/s Ethernet, Linux",
+ "model": "synthetic 8-bit weights in an LFM3-1.2B shape, 1,837,731,840 bytes (speed test only: the text is meaningless)",
+ "workload": "17-token prompts, 32 tokens per request, 3 bursts; includes HTTP, routing, queueing and prefill",
+ "full_copies_two_per_pc": [
+  {
+   "pcs": 1,
+   "concurrent_requests": 8,
+   "median_tok_s": 15.668,
+   "range_tok_s": [
+    15.593,
+    15.678
+   ]
+  },
+  {
+   "pcs": 2,
+   "concurrent_requests": 8,
+   "median_tok_s": 31.027,
+   "range_tok_s": [
+    30.893,
+    31.124
+   ]
+  },
+  {
+   "pcs": 4,
+   "concurrent_requests": 8,
+   "median_tok_s": 61.605,
+   "range_tok_s": [
+    60.755,
+    61.854
+   ]
+  }
+ ],
+ "full_copies_one_per_pc": [
+  {
+   "pcs": 1,
+   "concurrent_requests": 4,
+   "median_tok_s": 14.594,
+   "range_tok_s": [
+    14.587,
+    14.605
+   ]
+  },
+  {
+   "pcs": 2,
+   "concurrent_requests": 4,
+   "median_tok_s": 28.616,
+   "range_tok_s": [
+    28.14,
+    28.758
+   ]
+  },
+  {
+   "pcs": 4,
+   "concurrent_requests": 4,
+   "median_tok_s": 54.956,
+   "range_tok_s": [
+    54.771,
+    55.946
+   ]
+  }
+ ],
+ "one_model_split_across_pcs": [
+  {
+   "pcs": 2,
+   "concurrent_requests": 4,
+   "median_tok_s": 11.26,
+   "range_tok_s": [
+    11.217,
+    11.303
+   ]
+  },
+  {
+   "pcs": 4,
+   "concurrent_requests": 4,
+   "median_tok_s": 13.679,
+   "range_tok_s": [
+    13.639,
+    13.709
+   ]
+  }
+ ],
+ "correctness": "312 of 312 timed responses matched fresh single-run references in every token and winning score"
+}

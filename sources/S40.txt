@@ -1,0 +1,21 @@
+S40 — Four-PC record: concurrent requests on one, two and four PCs (2026-12-23)
+
+Evidence type: project-origin measurement (Linux).
+Transformation: machine names, addresses and paths removed; implementation withheld.
+Published records:
+  data/2026-12-23/four-pcs-concurrent-requests.json
+
+Hardware: as S39. Model: synthetic 8-bit weights in an LFM3-1.2B shape (1,837,731,840 bytes); the text is meaningless.
+Workload: 17-token prompts, 32 tokens per request, 3 bursts per setting. Times include HTTP, routing, queueing and prompt.
+
+Total tok/s, medians:
+  full copies, two per PC, 8 requests:   1 PC 15.668, 2 PCs 31.027 (1.98x), 4 PCs 61.605 (3.93x)
+  full copies, one per PC, 4 requests:   1 PC 14.594, 2 PCs 28.616 (1.96x), 4 PCs 54.956 (3.77x)
+  one copy split across PCs, 4 requests: 2 PCs 11.260, 4 PCs 13.679
+
+Correctness: 312 of 312 timed responses matched fresh single-run references in every token and winning score.
+
+Limits:
+  The scaling comes from independent copies behind a router, not from splitting one model.
+  The first 8-request run failed with a connection reset; the cause is unconfirmed and that run is excluded. The reruns
+  opened client connections before timing. The PCs were shared; load was checked before every burst.

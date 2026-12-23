@@ -38,9 +38,13 @@ A Lenovo ThinkCentre M710q booted from a USB stick with no operating system. Bui
 between milestones, so no speed change is attributed to one cause. The integrated GPU computes one product correctly; no
 model runs on it.
 
-8. Two machines (C22, C26, C39)
+8. Several machines (C22, C26, C39, C45-C47)
 The two-board runs show the split gives the same answers. They do not show a speed-up: on the measured gigabit link, two
 boards were slower than the ThinkCentre alone. C39 is an in-process check on the laptop, not a network run.
+C45-C47 ran under Linux on four identical desktop PCs over 1 Gbit/s Ethernet. Keep three results apart when quoting them:
+splitting a model too big for one PC (C45: works, and four PCs decode 1.50x faster than two); running full copies on
+every PC (C46: 3.93x on four, which is load balancing); and splitting a model that already fits (C47: no useful gain).
+C46 and C47 use synthetic weights. In C45, "too big" refers to the 8-bit version; a 4-bit version would fit on one PC.
 
 9. The Arduino Uno Q (C33-C38, C41-C43)
 These ran under Linux, not bare metal. Speech-to-text times are model time only, on 101 LibriSpeech test-clean

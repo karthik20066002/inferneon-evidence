@@ -9,6 +9,7 @@ Third-party models run on the boards (none trained by this project)
 - Google Gemma 3 1B-it: https://huggingface.co/google/gemma-3-1b-it (Gemma Terms of Use)
 - Google Gemma 3n E4B-it: https://huggingface.co/google/gemma-3n-E4B-it (Gemma Terms of Use)
 - Liquid AI LFM3-1.7B: https://huggingface.co/LiquidAI/LFM3-1.7B (LFM Open License v1.0: non-commercial use only)
+- Qwen3-32B and Qwen3-0.6B, Apache 2.0: https://huggingface.co/Qwen/Qwen3-32B, https://huggingface.co/Qwen/Qwen3-0.6B
 - OpenAI Whisper, tiny model, MIT licence: https://github.com/openai/whisper
 - Cohere Transcribe 2 Nano, Apache 2.0: https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
 
