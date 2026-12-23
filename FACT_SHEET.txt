@@ -1,5 +1,5 @@
 InferNEON — evidence fact sheet
-Snapshot 2026-12-22. Results only; implementation withheld.
+Snapshot 2026-12-23. Results only; implementation withheld.
 
 InferNEON is firmware that boots a Raspberry Pi Compute Module 4 (8 GB, four Cortex-A72 cores at 1.5 GHz) and a 2017
 Lenovo ThinkCentre office PC straight into a language-model server, with no operating system. The Lambda Engine builds a
@@ -141,6 +141,9 @@ On the laptop (off-board)
 
 - Gemma 3 1B against llama.cpp, matched 4-thread CPU server benchmark (C40): AMD Ryzen 9 8945HS, 4 threads, CPU-only, no speculation, prefix cache off, 1 warmup + 3 timed runs (medians). Q4 (Q4_0 vs q4:32 + q8 embed): lm_serve fast 815.98/841.42 tok/s prefill (2.00x/1.84x vs llama-server 407.14/458.52) and 78.82/74.47 tok/s decode (1.15x/1.14x vs 68.27/65.46); exact 69.83/66.65 prefill and 46.28/42.23 decode. Q8 (Q8_0 vs q8): lm_serve fast 760.20/776.01 prefill (2.37x/2.02x vs 320.54/384.35) and 54.25/51.97 decode (1.14x/1.13x vs 47.52/45.88); exact 151.79/133.55 prefill and 52.23/47.67 decode (1.10x/1.04x vs llama-server Q8_0). llama-bench Q4_0: 439.29/456.84/69.73; Q8_0: 372.07/399.59/48.29 tok/s.
   Limits: Laptop CPU, 4 of 8 cores; fast mode rounds activations to int8 (same class as llama.cpp dot products), exact skips activation quantization. Q4 container is 715 MiB vs 688 MiB GGUF. Peak Tctl 95.2 C during q4 exact. Prefix match vs HF FP32 (of 64): Q4 0/10 for all three; Q8 llama-server 17/16, lm_serve fast and exact 13/16. Sources: S33.
+
+- Gemma 3 1B on CUDA (custom sm_89 cubins) against llama.cpp (C44): RTX 4070 Laptop GPU (sm_89, no cuBLAS/CUTLASS, inferneon-api 70cf1ee), --warmup 10 --gen 64 vs llama-bench -ngl 99 -r 3 (build 11143). Q4 fast: 259.89 tok/s short decode (1.11x vs 235.07) and 247.19 @ 512 ctx (1.05x); prefill 12.19 ms pp64 (5249.9 vs 5975.85 tok/s) and 37.51 ms pp512 (13651.2 vs 13943.58 tok/s). Q8 fast: 195.44 tok/s short decode (1.19x vs 164.86) and 157.93 @ 512 ctx (thermal dip; warmed 185.97, 1.13x in profiled run); prefill 12.02 ms pp64 (5326.4 vs 6355.66) and 38.49 ms pp512 (13302.8 vs 15259.17). Exact mode: q4 197.68/187.29 decode, q8 116.34/111.45 decode; harness tests 6/6 passed (int7/q4 no FFMA/HFMA, q8 canonical FFMA); HF FP32 64-tok prefix match q8 exact 13/64 and 64/64.
+  Limits: Laptop GPU under Linux, not bare metal. Harnesses differ (llama-bench synthetic pp64/pp512/tg64 at short context vs gemma3_cuda real prompts including ~1.36-1.53 ms lm_head in prefill_ms). Back-to-back runs show thermal/clock dips (q8 fast long_512). Sources: S38.
 
 Secondary record
 ----------------

@@ -9,11 +9,11 @@ Every claim comes with its limits and with the source records it rests on.
 | File | Contents |
 |---|---|
 | `START_HERE.html` | The evidence page |
-| `claims.csv` | Every claim (C01–C43): where it was measured, the result, its limits and its sources |
+| `claims.csv` | Every claim (C01–C44): where it was measured, the result, its limits and its sources |
 | `FACT_SHEET.txt` | The same claims as plain text |
 | `EVALUATION_NOTES.txt` | How the measurements were taken and what they do not show |
-| `sources/` | Source records S01–S37, with `SOURCE_INDEX.csv` and public references |
-| `data/` | The measured data, one dated folder per update (latest `2026-12-22`) |
+| `sources/` | Source records S01–S38, with `SOURCE_INDEX.csv` and public references |
+| `data/` | The measured data, one dated folder per update (latest `2026-12-23`) |
 | `figures/` | Figures as PNG and SVG; `reproduce_figures.py` regenerates them from `data/` |
 | `SHA256SUMS` | Checksums of every file |
 
