@@ -1,0 +1,32 @@
+S42 — Laptop record: Gemma 3 1B CUDA with standalone CUTLASS sm_89 FP16 prefill cubin vs llama-bench (2026-12-23)
+
+Evidence type: project-origin CUDA benchmark (standalone CUTLASS v3.9.2 cubin, zero libcudart/libcublas) vs llama-bench CUDA.
+Transformation: paths removed; implementation withheld.
+Published records:
+  data/2026-12-23/rtx4070-gemma3-1b-cutlass-prefill.json
+
+Hardware: NVIDIA GeForce RTX 4070 Laptop GPU (compute capability 8.9, sm_89, 7857 MiB VRAM).
+Build: cutlass_f16.cubin (239 KB, nvcc -cubin -arch=sm_89 -O3 --std=c++17 --expt-relaxed-constexpr, STACK:0 on all kernels).
+Revisions: inferneon-api feat/cutlass-prefill c48f3ec (rebased to c6fefdd); llama-bench CUDA reference from C44/S38 (build 11143 / 66fba63).
+
+Same-session sweep (task-1981, --gen 64 --ctx 1024 --warmup 10):
+  Baseline (custom cubins):
+    q4 fast short_64: prefill 11.84 ms (5407.5 tok/s), decode 258.70 tok/s, HF prefix 0/64
+    q4 fast long_512: prefill 35.68 ms (14351.3 tok/s), decode 250.00 tok/s, HF prefix 10/64
+    q8 fast short_64: prefill 13.02 ms (4917.4 tok/s), decode 197.20 tok/s, HF prefix 13/64
+    q8 fast long_512: prefill 36.92 ms (13866.2 tok/s), decode 187.46 tok/s, HF prefix 11/64
+  CUTLASS f16acc (--cutlass):
+    q4 fast short_64: prefill 10.54 ms (6072.7 tok/s, 1.02x vs llama-bench pp64), decode 257.98 tok/s (1.10x), HF prefix 2/64
+    q4 fast long_512: prefill 25.60 ms (20003.2 tok/s, 1.43x vs llama-bench pp512), decode 248.45 tok/s (1.06x), HF prefix 10/64
+    q8 fast short_64: prefill 11.06 ms (5784.9 tok/s, 0.91x vs llama-bench pp64), decode 193.36 tok/s (1.17x), HF prefix 13/64
+    q8 fast long_512: prefill 27.29 ms (18761.0 tok/s, 1.23x vs llama-bench pp512), decode 186.38 tok/s (1.13x), HF prefix 16/64
+  CUTLASS f32acc (--cutlass --cutlass-f32acc):
+    q4 fast short_64: prefill 11.33 ms (5646.9 tok/s), decode 258.46 tok/s, HF prefix 0/64
+    q4 fast long_512: prefill 38.85 ms (13179.1 tok/s), decode 248.69 tok/s, HF prefix 5/64
+    q8 fast short_64: prefill 12.91 ms (4956.4 tok/s), decode 196.08 tok/s, HF prefix 7/64
+    q8 fast long_512: prefill 40.93 ms (12510.3 tok/s), decode 186.76 tok/s, HF prefix 16/64
+
+Limits:
+  Harnesses differ (llama-bench synthetic pp64/pp512/tg64 vs gemma3_cuda real prompts incl. ~1.36-1.53 ms lm_head in prefill_ms).
+  Fast mode only; one run per setting on one laptop GPU under Linux (not bare metal).
+  Standalone cubin on feat/cutlass-prefill (not yet wired into build.rs or merged to main).
