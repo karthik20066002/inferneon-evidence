@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-25",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU (compute capability 8.9, sm_89, 7857 MiB VRAM)",
+  "model": "Gemma 3 1B IT (L=26, H=1152, I=6912, Q/KV=4/1, D=256, ~999.89M params)",
+  "revisions": {
+    "inferneon_api_main": "4108acc (merge of feat/cutlass-prefill c6fefdd) + 76cd372 (build.rs wiring: cutlass feature, INFERNEON_CUTLASS_INCLUDE) + 58a441c (cutlass cubin compiled with S42 standalone flags)",
+    "inferneon_api_branch_original": "c48f3ec502a63131a876a0e3d79cae72d876c3fa (superseded by rebased c6fefdd655de54eeb3c25b796ff969efead29ff8, merged)",
+    "cutlass_headers": "v3.9.2 (downloaded release archive; not vendored. Cubin 243808 bytes built by inferneon-nv build.rs --features cutlass, zero libcudart/libcublas)",
+    "llama_cpp_cuda_binary": "66fba63af1f4161052c33024d150cac31f46ff37 (build 11143, 0.4.1-dev, from C44/S38)"
+  },
+  "command": "gemma3_cuda --quant <q4|q8> --numeric fast [--cutlass [--cutlass-f32acc] --cutlass-cubin cutlass_f16.cubin] --tokens-file <first64|first512> --gen 64 --ctx 1024 --warmup 10",
+  "prompts": "S42 task-1981 prompt files (short_64 / long_512), as recorded in S42. See data/2026-12-23/rtx4070-gemma3-1b-cutlass-prefill.json.",
+  "llama_bench_cuda_ref_from_c44": {
+    "q4_0": {
+      "pp64_tok_s": 5975.85,
+      "pp64_ms_equiv": 10.71,
+      "pp512_tok_s": 13943.58,
+      "pp512_ms_equiv": 36.72,
+      "tg64_tok_s": 235.07
+    },
+    "q8_0": {
+      "pp64_tok_s": 6355.66,
+      "pp64_ms_equiv": 10.07,
+      "pp512_tok_s": 15259.17,
+      "pp512_ms_equiv": 33.55,
+      "tg64_tok_s": 164.86
+    }
+  },
+  "limits": [
+    "Harnesses differ: llama-bench runs synthetic pp64/pp512/tg64 at short context; gemma3_cuda runs real prompts and includes ~1.36-1.53 ms for lm_head in prefill_ms. Decode ratios use the short-context tg64 reference at both prompt lengths, as in C48.",
+    "One run per setting on one laptop GPU under Linux (not bare metal). Fast mode only; exact mode stays on custom cubins.",
+    "cutlass_f16.cubin is built by inferneon-nv build.rs only with --features cutlass and INFERNEON_CUTLASS_INCLUDE naming CUTLASS v3.9.2 headers (not vendored); default builds stay CUTLASS-free. Merged to main at 4108acc, wired at 76cd372, cubin flags aligned to the standalone build at 58a441c."
+  ],
+  "best_recorded_session_2026_12_23_task1981": {
+    "note": "Fastest recorded session for this cubin (S42/C48, standalone cubin on feat/cutlass-prefill). The Dec 25 re-measurement below (merged main, build.rs cubin) came in slower at default clocks; see session_note.",
+    "baseline_custom_cubins": {
+      "q4_fast_short_64": {
+        "prefill_ms": 11.84,
+        "prefill_tok_s": 5407.5,
+        "decode_tok_s": 258.7,
+        "hf_fp32_prefix_64": "0/64"
+      },
+      "q4_fast_long_512": {
+        "prefill_ms": 35.68,
+        "prefill_tok_s": 14351.3,
+        "decode_tok_s": 250.0,
+        "hf_fp32_prefix_64": "10/64"
+      },
+      "q8_fast_short_64": {
+        "prefill_ms": 13.02,
+        "prefill_tok_s": 4917.4,
+        "decode_tok_s": 197.2,
+        "hf_fp32_prefix_64": "13/64"
+      },
+      "q8_fast_long_512": {
+        "prefill_ms": 36.92,
+        "prefill_tok_s": 13866.2,
+        "decode_tok_s": 187.46,
+        "hf_fp32_prefix_64": "11/64"
+      }
+    },
+    "cutlass_f16acc": {
+      "q4_fast_short_64": {
+        "prefill_ms": 10.54,
+        "prefill_tok_s": 6072.7,
+        "ratio_vs_llama_bench_pp": 1.0162,
+        "decode_tok_s": 257.98,
+        "ratio_vs_llama_bench_tg": 1.0975,
+        "hf_fp32_prefix_64": "2/64"
+      },
+      "q4_fast_long_512": {
+        "prefill_ms": 25.6,
+        "prefill_tok_s": 20003.2,
+        "ratio_vs_llama_bench_pp": 1.4346,
+        "decode_tok_s": 248.45,
+        "ratio_vs_llama_bench_tg": 1.0569,
+        "hf_fp32_prefix_64": "10/64"
+      },
+      "q8_fast_short_64": {
+        "prefill_ms": 11.06,
+        "prefill_tok_s": 5784.9,
+        "ratio_vs_llama_bench_pp": 0.9102,
+        "decode_tok_s": 193.36,
+        "ratio_vs_llama_bench_tg": 1.1729,
+        "hf_fp32_prefix_64": "13/64"
+      },
+      "q8_fast_long_512": {
+        "prefill_ms": 27.29,
+        "prefill_tok_s": 18761.0,
+        "ratio_vs_llama_bench_pp": 1.2295,
+        "decode_tok_s": 186.38,
+        "ratio_vs_llama_bench_tg": 1.1305,
+        "hf_fp32_prefix_64": "16/64"
+      }
+    },
+    "cutlass_f32acc": {
+      "q4_fast_short_64": {
+        "prefill_ms": 11.33,
+        "prefill_tok_s": 5646.9,
+        "decode_tok_s": 258.46,
+        "hf_fp32_prefix_64": "0/64"
+      },
+      "q4_fast_long_512": {
+        "prefill_ms": 38.85,
+        "prefill_tok_s": 13179.1,
+        "decode_tok_s": 248.69,
+        "hf_fp32_prefix_64": "5/64"
+      },
+      "q8_fast_short_64": {
+        "prefill_ms": 12.91,
+        "prefill_tok_s": 4956.4,
+        "decode_tok_s": 196.08,
+        "hf_fp32_prefix_64": "7/64"
+      },
+      "q8_fast_long_512": {
+        "prefill_ms": 40.93,
+        "prefill_tok_s": 12510.3,
+        "decode_tok_s": 186.76,
+        "hf_fp32_prefix_64": "16/64"
+      }
+    }
+  }
+}

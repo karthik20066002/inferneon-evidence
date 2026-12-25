@@ -62,7 +62,7 @@ Gemma 3 1B ran on the same AMD Ryzen 9 8945HS laptop at 4 CPU threads (-ngl 0, n
 --numeric fast rounds activations to int8 (matching llama.cpp Q4_0/Q8_0 dot products); --numeric exact skips
 activation quantization and repacking. HF FP32 64-token greedy prefix matches are recorded alongside throughput.
 
-11. Laptop CUDA comparisons against llama.cpp (C44, C48)
+11. Laptop CUDA comparisons against llama.cpp (C44, C48, C49)
 Gemma 3 1B ran on an NVIDIA GeForce RTX 4070 Laptop GPU (sm_89, 7857 MiB VRAM) under Linux using inferneon-nv custom
 sm_89 cubins (commit 70cf1ee, no cuBLAS and no CUTLASS) against llama-bench CUDA (-ngl 99 -t 4 -p 64 -p 512 -n 64 -r 3,
 llama.cpp build 11143 / 66fba63). C48 adds a standalone 239 KB CUTLASS v3.9.2 FP16 prefill cubin (cutlass_f16.cubin,
@@ -70,8 +70,7 @@ zero libcudart/libcublas, STACK:0, feat/cutlass-prefill c48f3ec/c6fefdd) in a sa
 custom-cubin baseline and f32acc runs. Harnesses differ: llama-bench uses synthetic prompts with short-context tg64
 (pos 0-63), while gemma3_cuda runs real 64- and 512-token prompts (--ctx 1024 --warmup 10 --gen 64) and includes
 ~1.36-1.53 ms for the final lm_head projection in prefill_ms. Back-to-back runs show thermal/clock variation (the 4th
-consecutive run in task-1709 dipped on q8 fast long_512 to 157.93 tok/s vs 185.97 tok/s in task-1687). C48 is not yet
-wired into build.rs or merged to main.
+consecutive run in task-1709 dipped on q8 fast long_512 to 157.93 tok/s vs 185.97 tok/s in task-1687). C48 was not yet wired into build.rs or merged to main. C49 records the best session (2026-12-23 task-1981, as in C48: f16acc Q4 pp512 25.60 ms, 1.43x llama-bench) on the now-merged main (4108acc + build.rs wiring 76cd372 + flag alignment 58a441c; cubin built with --features cutlass from CUTLASS v3.9.2 headers).
 
 12. Provenance
 The base model, other models and datasets are third-party work (sources/PUBLIC_REFERENCES.txt). Everything here is the
