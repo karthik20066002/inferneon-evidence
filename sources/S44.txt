@@ -1,0 +1,33 @@
+S44 — Laptop record: Qwen4-35B-A3B-GSQ-RCO CUDA strata-race optimizations and inferneon-uop fusion lifting (2026-12-26)
+
+Evidence type: project-origin CUDA decode benchmark (inferneon-nv / ggml.cu, zero libcudart/libcublas) vs warm Strata back-to-back on identical hardware, prompt, and 128-token replay.
+Transformation: paths removed; implementation withheld.
+Published records:
+  data/2026-12-26/rtx4070-qwen4-35b-a3b-strata-race.json
+
+Hardware: NVIDIA GeForce RTX 4070 Laptop GPU (compute capability 8.9, sm_89, 8188 MiB VRAM, 36 SMs, ~256 GB/s peak).
+Revisions: inferneon-api strata-race (2236afa -> fb8a4aa -> a44c02d -> 5f98df9), merged into main as 233d5b0.
+
+Matched 128-token replay progression (Q8_DENSE=1 + STATIC_CACHE=1 + SEG_GRAPHS=1 + --expert-profile):
+  Baseline (2236afa): 16.70 ms/tok mean (59.9 tok/s), match 123/128, exact 18.14 ms/tok (128/128)
+  Same-format SIMD/loop overhaul (45e64d7): 14.87 ms/tok mean, 14.69 ms/tok warm median, match 125/128, exact 16.67 ms/tok (128/128)
+  Opt-in Q8_DENSE=1 (9dfef22): 14.52 ms/tok mean, 14.34 ms/tok warm median, match 125/128, exact 16.67 ms/tok (128/128)
+  Fused stream_inject + grouped_rms (c1c10ae): 14.42 ms/tok mean, 14.21 ms/tok warm median, match 125/128, exact 16.44 ms/tok (128/128)
+  Warp-shuffle + expert_sum (ac88a6d): 14.50 ms/tok mean, 14.27 ms/tok warm median, match 127/128, exact 16.50 ms/tok (128/128)
+  Prefer evicting host-backed experts (5050268): 14.06 ms/tok mean, 14.04 ms/tok warm median, match 125/128, exact 16.50 ms/tok (128/128)
+  Opt-in STATIC_CACHE=1 (f9da3cc): 13.74 ms/tok mean, 13.72 ms/tok warm median (72.9 tok/s), write-backs 1682 -> 186, exact 16.50 ms/tok (128/128)
+  Multi-op layer segment CUDA graphs (7f6052d): 13.653 ms/tok mean, 13.593 ms/tok warm median (73.57 tok/s), min 13.249 ms/tok, exact 16.723 ms/tok (128/128)
+  Coalesced Q8_SPLIT + grouped_rms_inject_pack8 (74a6da2): 13.579 ms/tok mean, 13.478 ms/tok warm median (74.20 tok/s), min 13.122 ms/tok, exact 16.663 ms/tok (128/128)
+  Double-buffered route_topk + right-sized pack8 threads (a077661): 13.593 ms/tok mean, 13.472 ms/tok warm median (74.23 tok/s), min 13.061 ms/tok, exact 16.923 ms/tok (128/128)
+  Fused q8_split_up_mix_mean (3b53c12): 13.558 ms/tok mean, 13.460 ms/tok warm median (74.30 tok/s), min 12.894 ms/tok (77.56 tok/s), exact 16.744 ms/tok (128/128)
+  Fused q8_split_down_inj (bdb4710): 13.302 ms/tok mean, 13.167 ms/tok warm median (75.95 tok/s), min 12.749 ms/tok (78.44 tok/s), exact 16.700 ms/tok (128/128)
+  ILP unroll down_inj + up_mix (0e66f71): 13.296 ms/tok mean, 13.120 ms/tok warm median (76.22 tok/s), min 12.743 ms/tok (78.48 tok/s)
+  Host-tier writeback fix during segment graph capture + warmed self_pack sweep (fb8a4aa): 13.157 ms/tok all-steps mean (76.01 tok/s), 13.144 ms/tok warm median (76.08 tok/s), min 12.849 ms/tok (77.83 tok/s), host-tier misses 29 -> 0
+
+Strata back-to-back reference (warm OS page cache):
+  12.952-12.986 ms/tok (77.00-77.21 tok/s) wall clock across matched 128 tokens.
+
+Gap: narrowed from 3.73 ms/tok (+29.4%) at 2236afa to 0.171 ms/tok (1.3%) on all-steps mean at fb8a4aa; min token time (12.849 ms/tok) beats warm Strata.
+Compiler lifting: inferneon-uop::schedule (a44c02d, no_std, forbid(unsafe_code)) discovers InPlaceModifyReduce, SharedInputProjections, FusedEpilogueReduce (Mode::Fast only), and SegmentCapture generically and exposes TuneAxis.
+Verification: cargo test --release --test ggml (6/6 passed); cargo test -p inferneon-uop (36/36 passed); exact mode 128/128 bit-identical.
+Limits: single GPU laptop SKU, single MoE checkpoint, teacher-forced 128-token replay; Strata's warm OS cache vs SSD ple io reads noted across runs.

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-26",
+  "source": "S44",
+  "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU (sm_89, 8188 MiB VRAM, 36 SMs)",
+  "model": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF (IQ2_S experts)",
+  "protocol": "matched 128-token teacher-forced replay, back-to-back vs warm Strata",
+  "commits": {
+    "baseline": "2236afa",
+    "best_fast": "fb8a4aa",
+    "uop_schedule": "a44c02d",
+    "tui_style": "5f98df9",
+    "main_merge": "233d5b0"
+  },
+  "results": {
+    "baseline_mean_ms": 16.70,
+    "baseline_exact_ms": 18.14,
+    "best_all_mean_ms": 13.157,
+    "best_all_mean_tok_s": 76.01,
+    "best_warm_median_ms": 13.144,
+    "best_warm_median_tok_s": 76.08,
+    "best_min_ms": 12.849,
+    "best_min_tok_s": 77.83,
+    "host_tier_misses": 0,
+    "exact_match": "128/128",
+    "strata_warm_ms_range": [12.952, 12.986],
+    "strata_warm_tok_s_range": [77.00, 77.21],
+    "gap_mean_ms": 0.171,
+    "gap_mean_pct": 1.3
+  }
+}
